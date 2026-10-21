@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "travel-app",
+    "name": "Wayfare",
     "slug": "travel-app",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -20,7 +20,8 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "output": "static",
+      "bundler": "metro",
+      "output": "server",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
