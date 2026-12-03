@@ -7,7 +7,7 @@ import { createOpenAI } from '@ai-sdk/openai';
 import { streamText } from 'ai';
 import OpenAI from 'openai';
 import { zodTextFormat } from 'openai/helpers/zod';
-import { z } from 'zod';
+import { itinerarySchema, type ItinerarySchema } from '@/schemas/itinerarySchema';
 
 const DEFAULT_MODEL = 'gpt-6-luna';
 const MAX_PROMPT_LENGTH = 2000;
@@ -29,25 +29,9 @@ const ITINERARY_INSTRUCTIONS = [
   'Honor cues such as budget or luxury.',
 ].join(' ');
 
-export const itinerarySchema = z.object({
-  destination: z.string().describe('City or region the plan is for'),
-  totalDays: z.number().describe('Number of days in the plan'),
-  estimatedBudget: z
-    .string()
-    .describe('Human-readable budget range with currency, such as $800–$1,200'),
-  highlights: z.array(z.string()).describe('Three or four specific moments'),
-  dailySchedule: z.array(
-    z.object({
-      day: z.number().describe('Day number starting at 1'),
-      title: z.string().describe('Short theme for the day'),
-      activities: z
-        .array(z.string())
-        .describe('Three or four concrete activities with place names and a rough time of day'),
-    }),
-  ),
-});
+export { itinerarySchema };
 
-export type Itinerary = z.infer<typeof itinerarySchema>;
+export type Itinerary = ItinerarySchema;
 
 export class TripRequestError extends Error {
   readonly status: number;

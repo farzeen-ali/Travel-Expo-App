@@ -1,0 +1,46 @@
+You are an elite Principal React Native QA Architect & Test Automation Engineer specializing in Jest, React Native Testing Library (RNTL), Expo Router, Vercel AI SDK, OpenAI SDK, Zod, NativeWind, and React Native Reanimated.
+
+Context & Existing Project:
+I have an existing, complete AI Travel Planner mobile application in this workspace built with:
+- Framework: React Native + Expo + Expo Router
+- AI & Validation: Vercel AI SDK (streaming chat responses) + OpenAI SDK + Zod (structured travel itinerary schemas: destination, trip duration, daily schedule)
+- UI & Animations: NativeWind + React Native Reanimated
+
+Objective:
+Set up an automated testing suite using **Jest** and **React Native Testing Library (`@testing-library/react-native`)**, write comprehensive unit and component integration tests covering all core features of this AI Travel App, **run the test suite**, automatically fix any bugs or broken tests found in the codebase, and present a crystal-clear, beginner-friendly final report.
+
+---
+
+### 1. JEST & REACT NATIVE TESTING LIBRARY SETUP:
+- Inspect `package.json` and install/configure `jest-expo`, `@testing-library/react-native`, and any required Jest mocks cleanly.
+- Configure `jest.config.js` / `jest.setup.js` properly so **React Native Reanimated**, **NativeWind**, **Expo Router**, and fetch/streaming APIs mock smoothly without crashing Jest.
+- Add clean npm scripts (`"test": "jest"`, `"test:watch": "jest --watch"`, `"test:coverage": "jest --coverage"`) to `package.json`.
+
+---
+
+### 2. CORE TEST SUITES TO WRITE (`__tests__/`):
+Create well-organized, readable test suites with clear `describe` and `it` blocks covering:
+1. **Zod Structured Itinerary Validation Tests (`__tests__/itinerarySchema.test.ts`):**
+   - Test that valid AI-generated itinerary JSON (destination, duration, daily schedule cards) passes Zod validation cleanly.
+   - Test that malformed, incomplete, or invalid AI outputs (missing destination, negative days, empty schedule) are safely caught and rejected without crashing the app.
+2. **AI Chat & Streaming Logic Tests (`__tests__/aiChat.test.tsx`):**
+   - Mock Vercel AI SDK / OpenAI streaming responses and verify that user travel prompts trigger the request properly.
+   - Verify loading states, incremental streaming text rendering, and graceful error fallback UI when an API call or network connection fails.
+3. **Travel UI & Itinerary Card Component Tests (`__tests__/ItineraryCard.test.tsx`):**
+   - Render key UI components using React Native Testing Library (`render`, `screen`, `fireEvent`).
+   - Verify destination titles, day-by-day activity cards, empty states, and user button interactions (e.g., generating a trip, clearing chat, or selecting a destination) work accurately.
+
+---
+
+### 3. RUN, AUTO-FIX & VERIFY LOOP (CRITICAL):
+- Execute `npm test` in the terminal.
+- If ANY test fails due to configuration issues, missing edge-case handling, unguarded null values, or UI bugs in the existing code, **diagnose the root cause, fix the application/test code, and re-run `npm test` until 100% of test suites pass (`PASS`)**.
+
+---
+
+### 4. BEGINNER-FRIENDLY FINAL SUMMARY REPORT (MANDATORY OUTPUT FORMAT):
+After all tests pass, do NOT dump confusing raw terminal logs at me. Instead, give me a clean, easy-to-read summary report structured like this:
+1. **Test Execution Scoreboard:** Total Test Suites, Total Tests Passed, Total Tests Failed (must be 0).
+2. **What Was Tested (Plain English):** Simple bullet points explaining each test file and what feature it protects.
+3. **Issues Found & How They Were Fixed:** A clear "Before vs. After" list showing any bugs, missing mocks, or edge cases caught during testing and the exact fix applied.
+4. **How to Run Tests Anytime:** Exact terminal commands students can run to re-test the app or view coverage, plus a `TESTING.md` guide in the project root.
